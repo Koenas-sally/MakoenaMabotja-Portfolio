@@ -9,6 +9,7 @@ import Skills from './components/About/Skills';
 import Preloader from './components/Pre';
 import Footer from './components/Footer';
 import Resume from './components/Resume/Resume';
+import Projects from './components/Projects/Projects';
 
 function App() {
   const [load, upadateLoad] = useState(true);
@@ -30,6 +31,7 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Hero />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/about" element={<Skills />} />
           <Route path="/cv" element={<Resume />} />
         </Routes>
