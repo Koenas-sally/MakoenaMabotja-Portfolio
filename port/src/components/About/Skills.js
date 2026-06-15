@@ -4,8 +4,6 @@ import Techstack from "./TechStack";
 import Toolstack from "./ToolStack";
 import About from "./About";
 
-const CYAN = "#008080";
-const GREEN = "#1db86a";
 const BG = "#080c10";
 
 function Skills() {
