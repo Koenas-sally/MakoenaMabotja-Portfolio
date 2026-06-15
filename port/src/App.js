@@ -5,6 +5,7 @@ import Hero from './components/Home/Hero';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import CursorGlow from './components/CursorGlow';
+import Skills from './components/About/Skills';
 import Preloader from './components/Pre';
 import Footer from './components/Footer';
 
@@ -28,6 +29,7 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Hero />} />
+          <Route path="/about" element={<Skills />} />
         </Routes>
       </div>
       <Footer />
