@@ -1,6 +1,7 @@
 import './App.css';
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Hero from './components/Home/Hero';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import CursorGlow from './components/CursorGlow';
@@ -25,6 +26,9 @@ function App() {
         <CursorGlow />
         <ScrollProgress />
         <Navbar />
+        <Routes>
+          <Route path="/" element={<Hero />} />
+        </Routes>
       </div>
       <Footer />
     </Router>
