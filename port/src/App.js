@@ -8,6 +8,7 @@ import CursorGlow from './components/CursorGlow';
 import Skills from './components/About/Skills';
 import Preloader from './components/Pre';
 import Footer from './components/Footer';
+import Resume from './components/Resume/Resume';
 
 function App() {
   const [load, upadateLoad] = useState(true);
