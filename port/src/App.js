@@ -1,23 +1,35 @@
 import './App.css';
+import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Navbar from './components/Navbar';
+import ScrollProgress from './components/ScrollProgress';
+import CursorGlow from './components/CursorGlow';
+import Preloader from './components/Pre';
+import Footer from './components/Footer';
 
 function App() {
+  const [load, upadateLoad] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      upadateLoad(false);
+    }, 1200);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Preloader load={load} />
+      <div style={{ fontFamily: "'Outfit', sans-serif", background: "#080c10", minHeight: "100vh", overflowX: "hidden" }}>
+        <CursorGlow />
+        <ScrollProgress />
+        <Navbar />
+      </div>
+      <Footer />
+    </Router>
+    
+      
   );
 }
 
