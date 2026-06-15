@@ -1,0 +1,107 @@
+import FadeUp from "../../hooks/useFadeUp";
+import StarField from "../Particles";
+import ProjectCard from "./ProjectCard";
+import Kudu from "../../Assets/Projects/kududash.png";
+import LSD from "../../Assets/Projects/campuskind.png";
+import Data from "../../Assets/Projects/datacamp.png";
+
+const BG = "#080c10";
+const CYAN = "#008080";
+
+const PROJECTS = [
+  {
+    id: 1,
+    title: "KuduDash",
+    tagColor: CYAN,
+    description: "A multi-vendor food ordering platform built for campus life.",
+    fullDescription:
+    `KuduDash is a full-stack food ordering platform built for campus life. It lets students browse menus,
+    place orders, and pay online, while vendors manage their menus and track orders through a centralised dashboard. 
+    The platform solves the problem of long queues at campus food courts during peak hours.`,
+    stack: ["React", "Node.js", "Express.js", "MongoDB"],
+    screenshot: Kudu,
+    demoUrl: "https://kudu-dash.vercel.app/",
+    repoUrl: "https://github.com/Krazy5ive/KuduDash",
+  },
+  {
+    id: 2,
+    title: "Campus Kind",
+    tagColor: "#a78bfa",
+    description:
+    `A peer-to-peer donation platform where students support each other with essentials like textbooks, meals, and more.`,
+    fullDescription:
+      `Built at an Adapt IT hackathon. Campus Kind is a community-driven donation platform built to make campus life better through peer support.
+      Students can donate directly to fellow students facing financial hardship — covering essentials like textbooks, meals, and daily necessities. `,
+    stack: ["JavaScript", "HTML", "CSS", "PHP", "SQL"],
+    screenshot: LSD,
+    demoUrl: "https://localdonationsystem.azurewebsites.net/src/ui/index.html",
+    repoUrl: null,
+  },
+  {
+    id: 3,
+    title: "DataCamp Data Science Track",
+    tagColor: "#38bdf8",
+    description:
+      "Structured progression through DataCamp's professional data science curriculum — covering statistical thinking, machine learning pipelines, and applied Python for real-world datasets.",
+    stack: ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL"],
+    screenshot: Data,
+    demoUrl: null,
+    repoUrl: null,
+  },
+];
+
+function Projects() {
+  return (
+    <section id="projects" style={{ background: BG, padding: "120px 0", position: "relative" }}>
+      <StarField id="project-stars" />
+      <div style={{ maxWidth: 1152, margin: "0 auto", padding: "0 1.5rem", position: "relative", zIndex: 1 }}>
+        <FadeUp>
+          <div style={{ marginBottom: 64 }}>
+            <h2
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: "2rem",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "#f0ece3",
+                textAlign: "center",
+                marginBottom: 0,
+              }}
+            >
+              My Recent <strong style={{ color: CYAN }}>Works</strong>
+            </h2>
+            <p
+              style={{
+                fontFamily: "'JetBrains Mono', monospace",
+                fontWeight: 250,
+                lineHeight: 1.1,
+                letterSpacing: "-0.03em",
+                color: "#f0ece3",
+                textAlign: "center",
+                fontSize: "0.75rem",
+                marginTop: 0,
+              }}
+            >
+              Here are a few projects I've worked on recently
+            </p>
+          </div>
+        </FadeUp>
+
+        <div
+          style={{
+            display: "grid",
+            gap: 24,
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
+          }}
+        >
+          {PROJECTS.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Projects;
