@@ -30,6 +30,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Hero />} />
           <Route path="/about" element={<Skills />} />
+          <Route path="/cv" element={<Resume />} />
         </Routes>
       </div>
       <Footer />
