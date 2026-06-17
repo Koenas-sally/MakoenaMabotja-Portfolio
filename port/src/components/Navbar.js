@@ -6,7 +6,7 @@ import { AiFillStar, AiOutlineHome, AiOutlineFundProjectionScreen, AiOutlineUser
 import { CgFileDocument, CgGitFork } from "react-icons/cg";
 
 const CYAN = "#008080";
-const REPO_URL = "https://github.com/Koenas-sally/MS-Portfolio"
+const REPO_URL = "https://github.com/Koenas-sally/MakoenaMabotja-Portfolio"
 
 function NavLink({ label, to, icon }) {
   const [hovered, setHovered] = useState(false);
