@@ -4,6 +4,7 @@ import ProjectCard from "./ProjectCard";
 import Kudu from "../../Assets/Projects/kududash.png";
 import LSD from "../../Assets/Projects/campuskind.png";
 import Data from "../../Assets/Projects/datacamp.png";
+import Surrogate from "../../Assets/Projects/surrogate.png";
 
 const BG = "#080c10";
 const CYAN = "#008080";
@@ -47,6 +48,21 @@ const PROJECTS = [
     screenshot: Data,
     demoUrl: null,
     repoUrl: null,
+  },
+  {
+    id: 4,
+    title: "Surrogate Shopper",
+    tagColor: CYAN,
+    description:
+    `Surrogate Shopper is a mobile app that connects volunteers with elderly and disabled 
+    individuals, allowing them to receive essential items easily without needing to travel.`,
+    fullDescription:
+      `Surrogate Shopper is a mobile application designed to connect volunteers with individuals who face mobility challenges, such as the disabled and elderly, enabling them to get essential items delivered with ease.
+      By leveraging volunteers and location services, Surrogate Shopper ensures that everyone can access necessities without leaving their homes. `,
+    stack: ["Android Studio", "Java", "PHP", "SQL"],
+    screenshot: Surrogate,
+    demoUrl: "https://appetize.io/app/b_53jkcettslaps3r3rnbxam36ce",
+    repoUrl: "https://github.com/Koenas-sally/SurrogateShopper.git",
   },
 ];
 

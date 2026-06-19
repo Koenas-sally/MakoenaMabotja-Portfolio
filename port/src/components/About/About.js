@@ -62,9 +62,9 @@ function About() {
 
           <ul style={{ listStyle: "none", padding: 0, marginTop: "12px" }}>
             {[
-              "Reading 📖",
-              "Writing Poetry 📝",
-              "Building Puzzles and having family game nights 🧩",
+              "Reading",
+              "Writing Poetry",
+              "Building Puzzles and having family game nights",
             ].map((item) => (
               <li key={item} style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
                 <span style={{ color: CYAN }}>▹</span>
