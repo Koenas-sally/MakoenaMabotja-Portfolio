@@ -5,6 +5,7 @@ import Kudu from "../../Assets/Projects/kududash.png";
 import LSD from "../../Assets/Projects/campuskind.png";
 import Data from "../../Assets/Projects/datacamp.png";
 import Surrogate from "../../Assets/Projects/surrogate.png";
+import Clinic from "../../Assets/Projects/clinic-certificate.jpg";
 
 const BG = "#080c10";
 const CYAN = "#008080";
@@ -23,6 +24,21 @@ const PROJECTS = [
     screenshot: Kudu,
     demoUrl: "https://kudu-dash.vercel.app/",
     repoUrl: "https://github.com/Krazy5ive/KuduDash",
+  },
+  {
+    id: 5,
+    title: "Wits Clinic Scheduler",
+    tagColor: "#1db86a",
+    description: "A WhatsApp bot for booking clinic appointments and checking medication stock at Wits.",
+    fullDescription:
+      `Team project built for Creative Chaos 2026. Students can book, reschedule or cancel appointments,
+      reserve medication and reach a staff member, all from WhatsApp. Staff get an admin panel with live chat
+      and demand analytics.`,
+    stack: ["Node.js", "Express.js", "MongoDB", "Twilio"],
+    screenshot: Clinic,
+    imageFit: "contain",
+    demoUrl: null,
+    repoUrl: null,
   },
   {
     id: 2,

@@ -42,7 +42,7 @@ function ProjectCard({ project, index }) {
             style={{
               width: "100%",
               height: "100%",
-              objectFit: "cover",
+              objectFit: project.imsgeFit || "cover",
               display: "block",
               opacity: hovered ? 1 : 0.85,
               transition: "opacity 0.3s, transform 0.4s",
