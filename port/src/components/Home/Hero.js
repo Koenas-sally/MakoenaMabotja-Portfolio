@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaEnvelope } from "react-icons/fa";
+import { FaEnvelope, FaFileAlt } from "react-icons/fa";
 import MagneticButton from "../MagneticButton";
 import avatar from "../../Assets/home-main.png"; 
 import StarField from "../Particles";
 import Home from "./Home";
 import Contact from "../Contact";
+import { useNavigate } from "react-router-dom";
 
 const CYAN = "#008080";
 
@@ -51,6 +52,16 @@ function TypeWriter({ words }) {
 }
 
 export function Hero() {
+  const navigate = useNavigate();
+
+  // Open the CV page without reloading the site (Ctrl/Cmd-click still opens a new tab)
+  const openCV = (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    navigate("/cv");
+    window.scrollTo(0, 0);
+  };
+
   return (
     <section
     
@@ -205,6 +216,13 @@ export function Hero() {
               icon={<FaEnvelope size={16} />}
             >
               Get in touch
+            </MagneticButton>
+            <MagneticButton
+              href="/cv" 
+              onClick={openCV} 
+              icon={<FaFileAlt size={16} />}
+            >
+              View CV
             </MagneticButton>
           </motion.div>
         </div>

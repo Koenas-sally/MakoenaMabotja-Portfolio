@@ -3,7 +3,7 @@ import useMagneticButton from "../hooks/useMagneticButton";
 
 const CYAN = "#00d4ff";
 
-function MagneticButton({ children, href, primary = false, icon }) {
+function MagneticButton({ children, href, primary = false, icon, onClick }) {
   const { ref, hovered, springX, springY, handlers } = useMagneticButton();
 
   return (
@@ -41,6 +41,7 @@ function MagneticButton({ children, href, primary = false, icon }) {
             }),
       }}
       {...handlers}
+      onClick={onClick}
       whileTap={{ scale: 0.96 }}
     >
       {icon}
