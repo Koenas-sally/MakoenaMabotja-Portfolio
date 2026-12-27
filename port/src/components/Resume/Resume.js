@@ -6,22 +6,23 @@ import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import StarField from "../Particles";
 
-pdfjs.GlobalWorkerOptions.workerSrc = pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+pdfjs.GlobalWorkerOptions.workerSrc =  "/pdf.worker.min.mjs";
 
 const CYAN = "#008080";
 const BG = "#080c10";
 
 function Resume() {
-  const [width, setWidth] = useState(1200);
+  const [width, setWidth] = useState(window.innerWidth);
+  const [numPages, setNumPages] = useState(0);
 
   useEffect(() => {
-    setWidth(window.innerWidth);
     const handleResize = () => setWidth(window.innerWidth);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const scale = width > 786 ? 1.7 : 0.6;
+  // Fit the page to the screen, up to a comfortable reading width
+  const pageWidth = Math.min(width - 48, 1000);
 
   return (
     <section
@@ -90,6 +91,8 @@ function Resume() {
             Download CV
           </motion.a>
         </div>
+        
+        <style>{`.resume-page { margin-bottom: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }`}</style>
 
         {/* PDF Document */}
         <div
@@ -97,10 +100,12 @@ function Resume() {
             display: "flex",
             justifyContent: "center",
             marginBottom: "2rem",
+            textAlign: "center",
           }}
         >
           <Document
             file="/Makoena_CV.pdf"
+            onLoadSuccess={({numPages}) => setNumPages(numPages)}
             loading={
               <p
                 style={{
@@ -124,17 +129,16 @@ function Resume() {
               </p>
             }
           >
-            <Page
-              pageNumber={1}
-              scale={scale}
-              renderTextLayer={false}
-              renderAnnotationLayer={false}
-              style={{
-                boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
-                borderRadius: 4,
-                overflow: "hidden",
-              }}
-            />
+            {Array.from({length: numPages}, (_, i) => (
+              <Page
+                key={i}
+                pageNumber={i + 1}
+                width={pageWidth}
+                renderTextLayer={false}
+                renderAnnotationLayer={false}
+                className="resume-page"
+              />
+            ))}  
           </Document>
         </div>
 
