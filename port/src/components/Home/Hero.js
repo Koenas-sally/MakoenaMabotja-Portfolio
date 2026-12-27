@@ -9,7 +9,7 @@ import Contact from "../Contact";
 
 const CYAN = "#008080";
 
-const ROLES = [ "Aspiring Software Engineer", " Aspiring Data Scientist", "MERN Stack Developer", ];
+const ROLES = [ "Software Engineer", "Computer Science and Mathematics Graduate", "Full-Stack Developer", ];
 
 function TypeWriter({ words }) {
   const [index, setIndex] = useState(0);
