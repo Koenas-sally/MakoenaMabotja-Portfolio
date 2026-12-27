@@ -21,6 +21,9 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "copy-worker": "node -e \"require('fs').copyFileSync(require.resolve('pdfjs-dist/build/pdf.worker.min.mjs'),'public/pdf.worker.min.mjs')\"",
+    "prestart": "npm run copy-worker",
+    "prebuild": "npm run copy-worker",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
