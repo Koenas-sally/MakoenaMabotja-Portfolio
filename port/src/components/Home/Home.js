@@ -76,7 +76,7 @@ function Home() {
           >
             {[
               <>
-                I'm a Computer Science and Mathematics student and aspiring Software Engineer with a strong
+                I'm a Computer Science and Mathematics graduate and a Software Engineer with a strong
                 interest in building scalable, real-world systems that solve meaningful
                 problems. I enjoy turning ideas into practical applications that combine
                 clean architecture, performance, and usability.
