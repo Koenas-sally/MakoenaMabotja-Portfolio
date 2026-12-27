@@ -51,8 +51,8 @@ function About() {
             Hi everyone! I'm{" "}
             <span style={{ color: CYAN }}>Makoena Mabotja</span> from{" "}
             <span style={{ color: CYAN }}>Johannesburg, South Africa</span>.
-            I'm currently doing my final year at the{" "}
-            <span style={{ color: CYAN }}>University of the Witwatersrand</span>.
+            I recently completed my studies at the{" "}
+            <span style={{ color: CYAN }}>University of the Witwatersrand</span> and start as a Software Engineer in January 2027.
           </p>
 
           <p style={{ marginTop: "24px" }}>
